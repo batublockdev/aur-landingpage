@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUR - Ahorros Grupales en USDC por WhatsApp</title>
+    <meta name="description" content="AUR es una wallet de auto-custodia por WhatsApp para ahorros grupales. La natillera moderna: envía y recibe USDC con tu familia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Favicon - Logo AUR -->
+    <link rel="icon" type="image/png" href="logo-aur-round.png">
+    <link rel="apple-touch-icon" href="logo-aur-round.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --primary-light: #b3ffcc;
+            --dark: #0a0a0a;
+            --gray: #6b7280;
+            --gray-light: #9ca3af;
+            --bg: #ffffff;
+            --bg-alt: #f9fafb;
+            --gradient: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            --gradient-dark: linear-gradient(135deg, #00cc6a 0%, #009955 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--dark);
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 100px;
+            background: linear-gradient(180deg, rgba(0, 255, 136, 0.05) 0%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-subtitle {
+                margin: 0 auto 32px;
+            }
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 968px) {
+            .hero-cta {
+                justify-content: center;
+            }
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-phone {
+            position: relative;
+            z-index: 1;
+        }
+
+        .phone-mockup {
+            max-width: 320px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .phone-screen {
+            background: #ffffff;
+            border-radius: 32px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+        }
+
+        /* Demo Video Container */
+        .demo-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 32px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            border-radius: 32px;
+        }
+
+        .video-placeholder svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* Floating elements */
+        .float-card {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .float-card.top {
+            top: 10%;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .float-card.bottom {
+            bottom: 15%;
+            left: -20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .float-icon.green { background: rgba(0, 255, 136, 0.15); }
+        .float-icon.purple { background: rgba(139, 92, 246, 0.15); }
+        .float-icon.blue { background: rgba(59, 130, 246, 0.15); }
+
+        .float-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .float-text p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 100px 0;
+            background: var(--bg-alt);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .problem-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .problem-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 100px 0;
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .solution-text h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .solution-text h2 .highlight {
+            color: var(--primary-dark);
+        }
+
+        .solution-text > p {
+            color: var(--gray);
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-alt);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .feature-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: var(--dark);
+            color: white;
+        }
+
+        .how-it-works .section-label {
+            color: var(--primary);
+        }
+
+        .how-it-works .section-header h2 {
+            color: white;
+        }
+
+        .how-it-works .section-header p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step {
+            text-align: center;
+            padding: 40px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0 auto 24px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .step p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            padding: 100px 0;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .use-cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .use-case {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .use-case:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .use-case-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .use-case h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .use-case p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 80px 0;
+            background: var(--gradient);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat h3 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            font-size: 14px;
+            color: rgba(10, 10, 10, 0.7);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 136, 0.05) 100%);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: var(--gray);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .cta-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 20px 32px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .cta-whatsapp:hover {
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .cta-whatsapp-icon {
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-whatsapp-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .cta-whatsapp-text {
+            text-align: left;
+        }
+
+        .cta-whatsapp-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .cta-whatsapp-text p {
+            font-size: 14px;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-brand {
+                justify-content: center;
+            }
+        }
+
+        .footer-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+        }
+
+        .footer-brand span {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--dark);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .footer-bottom span {
+            color: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .float-card {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="logo-aur-round.png" alt="AUR" class="logo-img">
+                <span class="logo-text">AUR</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#problema">El Problema</a></li>
+                <li><a href="#solucion">Solución</a></li>
+                <li><a href="#como-funciona">Cómo Funciona</a></li>
+                <li><a href="#casos">Casos de Uso</a></li>
+            </ul>
+            <a href="https://wa.me/573148924300?text=empezar" target="_blank" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.866 9.866 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Empezar
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Aprobada en App Store</div>
+                <h1>Ahorros grupales<br>en <span class="highlight">USDC por WhatsApp</span></h1>
+                <p class="hero-subtitle">La natillera moderna: ahorra en grupo con auto-custodia real. Sin bancos, sin complicaciones. Tus dólares, tus llaves.</p>
+                <div class="hero-cta">
+                    <a href="https://wa.me/573148924300?text=empezar" target="_blank" class="btn btn-whatsapp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.866 9.866 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Empezar en WhatsApp
+                    </a>
+                    <a href="#como-funciona" class="btn btn-secondary">Ver cómo funciona</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="float-card top">
+                    <div class="float-icon green">💵</div>
+                    <div class="float-text">
+                        <h4>+$50 USDC</h4>
+                        <p>Recibido de tu grupo</p>
+                    </div>
+                </div>
+                <div class="hero-phone">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <!-- Video Demo Placeholder - Reemplazar con el video real -->
+                            <video class="demo-video" autoplay loop muted playsinline poster="demo-poster.png">
+                                <source src="demo-video.mp4" type="video/mp4">
+                            </video>
+                            <!-- Fallback si no hay video -->
+                            <div class="video-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <span>Video demo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-card bottom">
+                    <div class="float-icon purple">🔒</div>
+                    <div class="float-text">
+                        <h4>Multisig activo</h4>
+                        <p>Fondos protegidos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problema">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">El Problema</span>
+                <h2>Ahorrar en grupo no debería ser tan difícil</h2>
+                <p>Millones de personas confían sus ahorros grupales a métodos inseguros y poco transparentes</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon" style="background: rgba(239, 68, 68, 0.1);">🏦</div>
+                    <h3>Bancos excluyentes</h3>
+                    <p>El 30% de adultos en LatAm no tienen cuenta bancaria. Los que sí, pagan comisiones por todo y no ofrecen soluciones para ahorro grupal.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon" style="background: rgba(245, 158, 11, 0.1);">🤝</div>
+                    <h3>Natilleras sin transparencia</h3>
+                    <p>Millones ahorran en grupos pero no hay registro claro. La persona que administra puede autoprestarse dinero sin avisar a los demás miembros.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon" style="background: rgba(139, 92, 246, 0.1);">💸</div>
+                    <h3>Remesas costosas</h3>
+                    <p>Enviar dinero a casa cuesta hasta 7% en comisiones. $11 billones al año en remesas a LatAm, una fortuna perdida en fees.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon" style="background: rgba(59, 130, 246, 0.1);">⚠️</div>
+                    <h3>Crypto intimidante</h3>
+                    <p>Seed phrases, MetaMask, exchanges complicados... la mayoría de personas no puede usar crypto por la complejidad técnica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solucion">
+        <div class="container">
+            <div class="solution-content">
+                <div class="solution-text">
+                    <span class="section-label">La Solución</span>
+                    <h2>Ahorros grupales con<br><span class="highlight">auto-custodia real</span></h2>
+                    <p>AUR trae la seguridad de blockchain a WhatsApp. Sin descargar nada nuevo, sin seed phrases. Ahorra en dólares estables con total transparencia.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <div class="feature-icon">🔐</div>
+                            <div>
+                                <h4>Auto-custodia real</h4>
+                                <p>Tus llaves, tu dinero. Nadie puede congelar tu cuenta ni mover tus fondos.</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">👥</div>
+                            <div>
+                                <h4>Multisig para grupos</h4>
+                                <p>Nadie puede mover la plata del grupo sin aprobación de todos los miembros.</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">💲</div>
+                            <div>
+                                <h4>USDC en Stellar</h4>
+                                <p>Dólares digitales estables. Sin volatilidad, transacciones rápidas y baratas.</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div>
+                                <h4>Funciona en WhatsApp</h4>
+                                <p>Si puedes enviar un mensaje, puedes enviar crypto. Simple para todos.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hero-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <!-- Segunda instancia del video demo -->
+                            <video class="demo-video" autoplay loop muted playsinline poster="demo-poster.png">
+                                <source src="demo-video.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <span>Video demo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Cómo Funciona</span>
+                <h2>Empieza en 3 pasos</h2>
+                <p>Si puedes enviar un mensaje, puedes ahorrar en grupo con AUR</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Escribe "empezar"</h3>
+                    <p>Envía un mensaje a nuestro WhatsApp y conecta tu wallet. No necesitas descargar nada nuevo.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Crea o únete a un grupo</h3>
+                    <p>Arma tu grupo de ahorro con familia o amigos. La wallet multisig protege los fondos de todos.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Ahorrar y recibir USDC</h3>
+                    <p>Deposita tu parte mensual, recibe cuando te toque. Todo registrado en blockchain, 100% transparente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="use-cases" id="casos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Casos de Uso</span>
+                <h2>Para la vida real</h2>
+                <p>Más que crypto: dinero entre personas reales para cosas reales</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <div class="use-case-icon" style="background: rgba(0, 255, 136, 0.1);">👨‍👩‍👧‍👦</div>
+                    <div>
+                        <h3>Ahorro familiar</h3>
+                        <p>5 personas, $10/mes cada una. $50/mes en USDC guardados de forma segura. Multisig = todos aprueban antes de mover.</p>
+                    </div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon" style="background: rgba(59, 130, 246, 0.1);">🌍</div>
+                    <div>
+                        <h3>Remesas internacionales</h3>
+                        <p>Tu familiar en el extranjero te envía dólares al instante. Sin Western Union cobrando 7%. USDC estable, segundos en llegar.</p>
+                    </div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon" style="background: rgba(139, 92, 246, 0.1);">💰</div>
+                    <div>
+                        <h3>Ahorro personal</h3>
+                        <p>Guarda tus dólares en auto-custodia. Sin banco que congele tu cuenta. Sin inflación local que coma tus ahorros.</p>
+                    </div>
+                </div>
+                <div class="use-case">
+                    <div class="use-case-icon" style="background: rgba(245, 158, 11, 0.1);">🏪</div>
+                    <div>
+                        <h3>Pagos entre conocidos</h3>
+                        <p>Paga tu parte del almuerzo, devuelve dinero prestado, comparte gastos. Todo por WhatsApp, sin fees de banco.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <h3>30%</h3>
+                    <p>Adultos en LatAm sin banco</p>
+                </div>
+                <div class="stat">
+                    <h3>$11B</h3>
+                    <p>Remesas/año a LatAm</p>
+                </div>
+                <div class="stat">
+                    <h3>7%</h3>
+                    <p>Comisión promedio remesa</p>
+                </div>
+                <div class="stat">
+                    <h3>0%</h3>
+                    <p>Comisión AUR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>Empieza a ahorrar hoy</h2>
+            <p>Escribe "empezar" en WhatsApp y crea tu grupo de ahorro en minutos</p>
+            <a href="https://wa.me/573148924300?text=empezar" target="_blank" class="cta-whatsapp">
+                <div class="cta-whatsapp-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.866 9.866 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                </div>
+                <div class="cta-whatsapp-text">
+                    <h4>+57 314 892 4300</h4>
+                    <p>Escribe "empezar" para crear tu grupo</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo-aur-round.png" alt="AUR">
+                    <span>AUR</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Términos</a>
+                    <a href="#">Privacidad</a>
+                    <a href="https://twitter.com/aurcartera" target="_blank">Twitter</a>
+                    <a href="https://discord.gg/aur" target="_blank">Comunidad</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 AUR. Hecho con <span>💚</span> en Colombia. Construido en Stellar.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
